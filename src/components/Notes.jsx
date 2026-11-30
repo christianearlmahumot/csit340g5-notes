@@ -50,8 +50,16 @@ function Notes() {
     )
   }, [notes, search])
 
-  const handleDelete = useCallback((id) => {
-    setNotes(notes.filter((note) => note.id !== id))
+  const handleDelete = useCallback(async (id) => {
+    try {
+      const res = await fetch(API_URL + '/notes/' + id, { method: 'DELETE' })
+      if (!res.ok) {
+        throw new Error('The server answered ' + res.status)
+      }
+      setNotes(notes.filter((note) => note.id !== id))
+    } catch (err) {
+      setError(err.message)
+    }
   }, [notes])
 
   function handleChange(e) {
